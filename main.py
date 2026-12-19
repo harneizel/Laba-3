@@ -1,9 +1,10 @@
 class Game:
     status = None
-    def get():
-        if Game.status is None:
-            Game.status = Game()
-        return Game.status
+
+    def __new__(cls):
+        if cls.status is None:
+            cls.status = super().__new__(cls)
+        return cls.status
 
 class Archer:
     def attack(self):
@@ -71,8 +72,8 @@ class Director:
         self.builder.buildRoof()
 
 
-game1 = Game.get()
-game2 = Game.get()
+game1 = Game()
+game2 = Game()
 print(game1 is game2)
 ArcherFactory().attack()
 WarriorFactory().attack()
